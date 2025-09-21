@@ -1,0 +1,540 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</p>
+<p class="p1">&lt;title&gt;Math Worksheet Generator — Unique per Participant&lt;/title&gt;</p>
+<p class="p1">&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1">&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>:root{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--ink:#1f2937;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--muted:#6b7280;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--brand:#2563eb;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--bg:#f7f8fb;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--card:#ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--ring: rgba(37,99,235, .18);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>*{ box-sizing: border-box; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>html,body{ margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>header{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 20px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-bottom: 1px solid #e5e7eb;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: sticky; top:0; z-index: 10;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>header h1{ margin:0 0 6px; font-size: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>header p{ margin:0; color:var(--muted); font-size: 13px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.wrap{ max-width: 1200px; margin: 20px auto; padding: 0 16px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.grid{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid-template-columns: 360px 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>@media (max-width: 980px){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.grid{ grid-template-columns: 1fr; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--card);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid #e5e7eb;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow: 0 3px 14px rgba(0,0,0,.03);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card h2{ margin: 0 0 8px; font-size: 16px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.field{ margin: 10px 0; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.field label{ display:block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.field input[type="number"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.field input[type="text"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.field textarea,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.field select{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; outline: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.field textarea{ min-height: 110px; resize: vertical; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.field input:focus, .field textarea:focus, .field select:focus{ border-color: var(--brand); box-shadow: 0 0 0 3px var(--ring); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.row{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.row-3{ display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.row-4{ display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>appearance: none; border: none; background: var(--brand); color: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 10px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn.secondary{ background: #fff; color: var(--brand); border: 2px solid var(--brand); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn:active{ transform: translateY(1px); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn + .btn{ margin-left: 8px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.toolbar{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.muted{ color: var(--muted); font-size: 13px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ====== Worksheet Print Area ====== */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.sheet-outer{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex; justify-content: center; align-items: flex-start;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow: auto;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* Letter portrait layout width; height grows with content but we try to fit 1 page */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.sheet{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 8.5in; background: #fff; color: #111827;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 0.5in; border: 1px solid #e5e7eb; border-radius: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow: 0 10px 24px rgba(0,0,0,.06);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.title{ display:flex; justify-content: space-between; align-items: end; margin-bottom: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.title h3{ margin:0; font-size: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.meta{ font-size: 12px; color:#6b7280; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.problems{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* auto columns based on setting */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.col-2{ grid-template-columns: repeat(2, 1fr); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.col-3{ grid-template-columns: repeat(3, 1fr); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.col-4{ grid-template-columns: repeat(4, 1fr); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.problem{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 16px; padding: 10px 12px; border: 1px dashed #c7cad1; border-radius: 8px; min-height: 44px; display:flex; align-items:center; justify-content: space-between; gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.dots{ flex:1; border-bottom: 1px dotted #d1d5db; margin-left: 8px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* Answer key page starts on a new PDF page */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.pagebreak{ page-break-before: always; break-before: page; margin-top: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.answers{ font-size: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>@media (max-width: 640px){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.answers{ grid-template-columns: repeat(2, 1fr); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>code.share{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:block; background:#0b1220; color:#e5f0ff; padding:10px 12px; border-radius:8px; overflow:auto; font-size:12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1&gt;Math Worksheet Generator&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p&gt;Create unique, shareable worksheets for each participant, with PDF download + optional answer key.&lt;/p&gt;</p>
+<p class="p1">&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Controls --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="card" id="controlsCard"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2&gt;Settings&lt;/h2&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Operation&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;select id="op"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="×"&gt;Multiplication&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="+"&gt;Addition&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="−"&gt;Subtraction&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="÷"&gt;Division&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;Factor A: min&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input id="aMin" type="number" value="1" min="0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;Factor A: max&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input id="aMax" type="number" value="12" min="1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;Factor B: min&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input id="bMin" type="number" value="1" min="0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;Factor B: max&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input id="bMax" type="number" value="12" min="1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="row-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;# Problems&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input id="count" type="number" value="40" min="4" step="1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;Columns&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;select id="cols"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="2"&gt;2&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="3" selected&gt;3&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="4"&gt;4&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;Include Answer Key&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;select id="withAnswers"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="yes" selected&gt;Yes&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="no"&gt;No&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Worksheet Title&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="title" type="text" value="Multiplication Practice"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="toolbar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn" id="btnNew"&gt;🔄 New Preview&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn secondary" id="btnDownload"&gt;📄 Download PDF&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;hr style="margin:16px 0; border:none; border-top:1px solid #e5e7eb" /&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2&gt;Share Unique Links&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Participant name&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="oneName" type="text" placeholder="e.g., Jordan Lee"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="toolbar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn" id="btnCopyLink"&gt;🔗 Copy Participant Link&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="muted"&gt;Each link embeds a unique &lt;em&gt;seed&lt;/em&gt; so every participant sees different problems and can download their own PDF.&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Batch names (one per line)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;textarea id="namesList" placeholder="Taylor Jones</p>
+<p class="p1">Casey Kim</p>
+<p class="p1">Alex Rivera"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="toolbar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn secondary" id="btnBatch"&gt;🧺 Generate Links&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="batchOutput" class="field" style="display:none;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Generated links&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;code class="share" id="linksCode"&gt;&lt;/code&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Preview / Print Area --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2&gt;Preview&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="sheet-outer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="printArea" class="sheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="title"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 id="wsTitle"&gt;Multiplication Practice&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="meta"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div&gt;Seed: &lt;span id="seedMeta"&gt;—&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div&gt;Participant: &lt;span id="nameMeta"&gt;—&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div&gt;Date: &lt;span id="dateMeta"&gt;—&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="problems" class="problems col-3"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="answersWrap" class="pagebreak" style="display:none;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h4&gt;Answer Key&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="answers" class="answers"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="muted" style="margin-top:10px;"&gt;Tip: tweak ranges, columns, and count, then click &lt;strong&gt;New Preview&lt;/strong&gt; to reshuffle.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- html2pdf for PDF export --&gt;</p>
+<p class="p1">&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>integrity="sha512-YcsIP5mO0a+YB8cwqQ5n1P3+3f7x4qvBz8uI9Q2m9oVw0Xl0hZrWjl7hTQ6rAq8v3A9o0IFzJtX1iQ1QGNF1xA=="</p>
+<p class="p1"><span class="Apple-converted-space">        </span>crossorigin="anonymous" referrerpolicy="no-referrer"&gt;&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">/* =======================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>Helpers: URL + Seeds</p>
+<p class="p1">======================= */</p>
+<p class="p1">function $(id){ return document.getElementById(id); }</p>
+<p class="p2"><br></p>
+<p class="p1">function getParams(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const u = new URL(location.href);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const q = Object.fromEntries(u.searchParams.entries());</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return q;</p>
+<p class="p1">}</p>
+<p class="p1">function setParamUrl(params){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const u = new URL(location.href);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>Object.entries(params).forEach(([k,v])=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (v === null || v === undefined) u.searchParams.delete(k);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else u.searchParams.set(k, v);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return u.toString();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// Deterministic seeded RNG (Mulberry32)</p>
+<p class="p1">function mulberry32(seed) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let t = seed &gt;&gt;&gt; 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return function() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>t += 0x6D2B79F5;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let r = Math.imul(t ^ (t &gt;&gt;&gt; 15), 1 | t);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>r ^= r + Math.imul(r ^ (r &gt;&gt;&gt; 7), 61 | r);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return ((r ^ (r &gt;&gt;&gt; 14)) &gt;&gt;&gt; 0) / 4294967296;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p1">}</p>
+<p class="p1">function fromStringSeed(s){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// hash simple</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let h = 2166136261 &gt;&gt;&gt; 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let i=0;i&lt;s.length;i++){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>h ^= s.charCodeAt(i);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>h = Math.imul(h, 16777619);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return h &gt;&gt;&gt; 0;</p>
+<p class="p1">}</p>
+<p class="p1">function randomInt(rng, min, max){ // inclusive</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return Math.floor(rng() * (max - min + 1)) + min;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* =======================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>Problem Generation</p>
+<p class="p1">======================= */</p>
+<p class="p1">function generateProblems(seed, opts){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rng = mulberry32(seed);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const { op, aMin, aMax, bMin, bMax, count } = opts;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const items = [];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let i=0; i&lt;count; i++){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let a = randomInt(rng, aMin, aMax);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let b = randomInt(rng, bMin, bMax);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// keep division "clean" if desired: ensure divisible (simple approach)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (op === '÷') {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// make a product, then divide by one factor to ensure integer</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const x = randomInt(rng, aMin, aMax);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const y = randomInt(rng, bMin, bMax);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a = x * y;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>b = x; // so a ÷ b = y</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let answer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>switch(op){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>case '×': answer = a * b; break;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>case '+': answer = a + b; break;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>case '−': answer = a - b; break;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>case '÷': answer = a / b; break;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>items.push({ a, b, op, answer });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return items;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* =======================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>Render</p>
+<p class="p1">======================= */</p>
+<p class="p1">function renderWorksheet(seed, name, opts){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$('seedMeta').textContent = seed;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$('nameMeta').textContent = name || '—';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$('dateMeta').textContent = new Date().toLocaleDateString();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$('wsTitle').textContent = opts.title;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// columns</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const probsEl = $('problems');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>probsEl.classList.remove('col-2', 'col-3', 'col-4');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>probsEl.classList.add(`col-${opts.cols}`);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>probsEl.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const list = generateProblems(seed, opts);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>list.forEach((p, idx)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const row = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>row.className = 'problem';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>row.innerHTML = `&lt;span&gt;${idx+1}.) ${p.a} ${p.op} ${p.b} = &lt;/span&gt;&lt;span class="dots"&gt;&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>probsEl.appendChild(row);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const showAnswers = opts.withAnswers === 'yes';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$('answersWrap').style.display = showAnswers ? '' : 'none';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (showAnswers){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const ans = $('answers');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ans.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>list.forEach((p, idx)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const it = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>it.textContent = `${idx+1}.) ${p.a} ${p.op} ${p.b} = ${p.answer}`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ans.appendChild(it);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* =======================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>UI wiring</p>
+<p class="p1">======================= */</p>
+<p class="p1">const state = {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>seed: 0,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>mode: 'organizer',</p>
+<p class="p1"><span class="Apple-converted-space">  </span>name: '',</p>
+<p class="p1"><span class="Apple-converted-space">  </span>opts:{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>op: '×',</p>
+<p class="p1"><span class="Apple-converted-space">    </span>aMin: 1, aMax: 12,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>bMin: 1, bMax: 12,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>count: 40,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cols: 3,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>withAnswers: 'yes',</p>
+<p class="p1"><span class="Apple-converted-space">    </span>title: 'Multiplication Practice'</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">function readOpts(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>state.opts.op = $('op').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>state.opts.aMin = +$('aMin').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>state.opts.aMax = +$('aMax').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>state.opts.bMin = +$('bMin').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>state.opts.bMax = +$('bMax').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>state.opts.count = +$('count').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>state.opts.cols = +$('cols').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>state.opts.withAnswers = $('withAnswers').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>state.opts.title = $('title').value.trim() || 'Math Practice';</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function newSeed(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// combine time + randomness for uniqueness</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const s = `${Date.now()}-${Math.random()}-${crypto.getRandomValues(new Uint32Array(1))[0]}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return fromStringSeed(s);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function populateFromParams(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const q = getParams();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (q.mode === 'participant') state.mode = 'participant';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (q.name) state.name = q.name;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (q.seed) state.seed = parseInt(q.seed, 10);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// allow config via URL (optional)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (q.op) $('op').value = q.op;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (q.aMin) $('aMin').value = q.aMin;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (q.aMax) $('aMax').value = q.aMax;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (q.bMin) $('bMin').value = q.bMin;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (q.bMax) $('bMax').value = q.bMax;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (q.count) $('count').value = q.count;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (q.cols) $('cols').value = q.cols;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (q.answers) $('withAnswers').value = q.answers;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (q.title) $('title').value = q.title;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>readOpts();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// In participant mode, hide organizer controls except download</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (state.mode === 'participant'){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$('controlsCard').style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function updatePreview(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>readOpts();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!state.seed) state.seed = newSeed();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$('oneName').value = state.name || '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderWorksheet(state.seed, state.name, state.opts);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* =======================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>PDF Download</p>
+<p class="p1">======================= */</p>
+<p class="p1">async function downloadPDF(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Make sure preview is current</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updatePreview();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const filename = `${state.opts.title.replace(/\s+/g,'_')}_${(state.name||'Worksheet').replace(/\s+/g,'_')}.pdf`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const options = {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: <span class="Apple-converted-space">      </span>0,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>filename,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>image:<span class="Apple-converted-space">        </span>{ type: 'jpeg', quality: 0.98 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>html2canvas:<span class="Apple-converted-space">  </span>{ scale: 2, useCORS: true, backgroundColor: '#ffffff' },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>jsPDF:<span class="Apple-converted-space">        </span>{ unit: 'in', format: 'letter', orientation: 'portrait' },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pagebreak:<span class="Apple-converted-space">    </span>{ mode: ['css', 'avoid-all'] }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>await html2pdf().set(options).from(document.getElementById('printArea')).save();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* =======================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>Share Links</p>
+<p class="p1">======================= */</p>
+<p class="p1">function currentBaseConfig(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Keep the current config so participant sees same settings but different problems (seed controls problems)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>readOpts();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const cfg = {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>op: state.opts.op,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>aMin: state.opts.aMin, aMax: state.opts.aMax,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>bMin: state.opts.bMin, bMax: state.opts.bMax,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>count: state.opts.count, cols: state.opts.cols,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>answers: state.opts.withAnswers,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>title: state.opts.title</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return cfg;</p>
+<p class="p1">}</p>
+<p class="p1">function makeLink(name, seedOverride){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const base = new URL(location.href);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>base.search = ''; // reset</p>
+<p class="p1"><span class="Apple-converted-space">  </span>base.searchParams.set('mode','participant');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>base.searchParams.set('name', name || '');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>base.searchParams.set('seed', String(seedOverride ?? newSeed()));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const cfg = currentBaseConfig();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>Object.entries(cfg).forEach(([k,v])=&gt; base.searchParams.set(k, String(v)));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return base.toString();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* =======================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>Event Listeners</p>
+<p class="p1">======================= */</p>
+<p class="p1">window.addEventListener('DOMContentLoaded', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>populateFromParams();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!state.seed) state.seed = newSeed();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updatePreview();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>$('btnNew').addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>state.seed = newSeed();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>updatePreview();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>$('btnDownload').addEventListener('click', downloadPDF);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>$('btnCopyLink').addEventListener('click', async ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const name = $('oneName').value.trim() || 'Participant';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const link = makeLink(name);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>await navigator.clipboard.writeText(link);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>alert('Participant link copied to clipboard! ✅');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} catch {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>prompt('Copy this link:', link);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>$('btnBatch').addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const lines = $('namesList').value.split(/\r?\n/).map(s=&gt;s.trim()).filter(Boolean);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (lines.length === 0){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>alert('Please paste some names (one per line).');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const links = lines.map(name =&gt; `${name}: ${makeLink(name)}`).join('\n');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$('linksCode').textContent = links;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$('batchOutput').style.display = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Live re-render on setting changes (organizer mode)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>['op','aMin','aMax','bMin','bMax','count','cols','withAnswers','title'].forEach(id=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$(id).addEventListener('change', ()=&gt; updatePreview());</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">});</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
